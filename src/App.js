@@ -1,23 +1,37 @@
-import logo from './logo.svg';
-import './App.css';
+import { Routes, Route, Link, NavLink } from "react-router-dom";
+import Home from "./pages/Home";
+import React, { Suspense } from "react";
+
+const Products = React.lazy(() => import("./pages/Products"));
+const Users = React.lazy(() => import("./pages/Users"));
+
+let routes = [
+  { path: "/products", element: <Products /> },
+  { path: "/users", element: <Users /> },
+];
 
 function App() {
   return (
-    <div className="App">
-      <header className="App-header">
-        <img src={logo} className="App-logo" alt="logo" />
-        <p>
-          Edit <code>src/App.js</code> and save to reload.
-        </p>
-        <a
-          className="App-link"
-          href="https://reactjs.org"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          Learn React
-        </a>
-      </header>
+    <div>
+      <nav style={{ display: "flex", gap: "20px", marginBottom: "20px" }}>
+        <NavLink to="/">Home</NavLink>
+        <NavLink to="/products">Products</NavLink>
+        <NavLink to="/users">Users</NavLink>
+      </nav>
+      <Suspense fallback={<>Loading....</>}>
+        <Routes>
+          <Route path="/" element={<Home />} />
+          {routes.map((route) => {
+            return (
+              <Route
+                key={route.path}
+                path={route.path}
+                element={route.element}
+              />
+            );
+          })}
+        </Routes>
+      </Suspense>
     </div>
   );
 }
